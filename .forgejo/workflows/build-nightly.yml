@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   compute-suffix:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: github.repository == 'besties/mastodon'
     steps:
       - id: version_vars
@@ -23,6 +23,7 @@ jobs:
 
   build-image:
     needs: compute-suffix
+    runs-on: ubuntu-24.04
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: Dockerfile
@@ -42,6 +43,7 @@ jobs:
 
   build-image-streaming:
     needs: compute-suffix
+    runs-on: ubuntu-24.04
     uses: ./.github/workflows/build-container-image.yml
     with:
       file_to_build: streaming/Dockerfile

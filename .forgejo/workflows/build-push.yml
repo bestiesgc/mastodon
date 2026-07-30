@@ -9,20 +9,7 @@ permissions:
   packages: write
 
 jobs:
-  compute-suffix:
-    runs-on: ubuntu-24.04
-    if: github.repository == 'besties/mastodon'
-    steps:
-      - id: version_vars
-        env:
-          TZ: Etc/UTC
-        run: |
-          echo mastodon_version_prerelease=main.$(date +'%Y-%m-%d')>> $GITHUB_OUTPUT
-    outputs:
-      prerelease: ${{ steps.version_vars.outputs.mastodon_version_prerelease }}
-
   build-image:
-    needs: compute-suffix
     runs-on: ubuntu-24.04
     uses: ./.github/workflows/build-container-image.yml
     with:
@@ -30,18 +17,15 @@ jobs:
       cache: true
       push_to_images: |
         git.gay/${{ github.repository_owner }}/mastodon
-      version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Latest, built on push
       flavor: |
         latest=auto
       tags: |
         type=raw,value=latest
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
     secrets: inherit
 
   build-image-streaming:
-    needs: compute-suffix
     runs-on: ubuntu-24.04
     uses: ./.github/workflows/build-container-image.yml
     with:
@@ -49,12 +33,10 @@ jobs:
       cache: true
       push_to_images: |
         git.gay/${{ github.repository_owner }}/mastodon-streaming
-      version_prerelease: ${{ needs.compute-suffix.outputs.prerelease }}
       labels: |
         org.opencontainers.image.description=Latest, built on push
       flavor: |
         latest=auto
       tags: |
         type=raw,value=latest
-        type=schedule,pattern=${{ needs.compute-suffix.outputs.prerelease }}
     secrets: inherit

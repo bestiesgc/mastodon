@@ -101,7 +101,8 @@
   --color-border-primary: var(--color-grey-800);
   --color-border-column: var(--color-grey-800);
 
-  pre {
+  pre,
+  code {
     --color-bg-brand-soft: var(--rich-text-container-color);
 
     color: var(--rich-text-text-color);
@@ -109,6 +110,14 @@
 
   ._comp_form_fields_toggle__toggle::before {
     background: var(--color-text-on-brand-base);
+  }
+
+  ._comp_status_content__text blockquote {
+    color: var(--rich-text-text-color);
+
+    &::before {
+      background-color: var(--rich-text-decorations-color);
+    }
   }
 }
 

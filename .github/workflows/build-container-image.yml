@@ -38,10 +38,10 @@ jobs:
             # renovate: datasource=github-runners depName=ubuntu
             RUNNER_VERSION: '26.04'
             SUFFIX: ''
-          - platform: linux/arm64
-            # renovate: datasource=github-runners depName=ubuntu
-            RUNNER_VERSION: '26.04'
-            SUFFIX: '-arm'
+          # - platform: linux/arm64
+          #   # renovate: datasource=github-runners depName=ubuntu
+          #   RUNNER_VERSION: '26.04'
+          #   SUFFIX: '-arm'
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
